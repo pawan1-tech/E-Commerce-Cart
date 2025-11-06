@@ -45,7 +45,7 @@ A full-stack MERN shopping cart demonstrating essential e-commerce flows: produc
 1) Clone repository
 
 ```bash
-git clone <your_repo_url_here>
+git clone <https://github.com/pawan1-tech/E-Commerce-Cart.git>
 cd "E-Commerce Cart"
 ```
 
@@ -100,32 +100,19 @@ Home page screenshot (place a PNG at `screenshots/home.png` to display below):
 
 ![Home page screenshot](./screenshots/home.png)
 
-If you don't have a screenshot yet, run the app locally and capture one:
-
-```bash
-# start services from project root
-./start.sh
-
-# open http://localhost:3000 in a browser and capture a screenshot of the home page
-# save it to `screenshots/home.png` (use PNG for best results)
-```
-
-## Implementation Notes
--- Mock user is fixed (single session) on backend (`mock-user-1` in `backend/src/routes/cart.js` and `checkout.js`). Cart persistence is keyed by `userId`.
--- Products are seeded at server start (`backend/src/seed/seedProducts.js`). The seed attempts to fetch from `fakestoreapi.com` with a hardcoded fallback — tests/features may rely on seeded data.
--- Frontend reads API base from `VITE_API_BASE` (`frontend/.env`) and falls back to `http://localhost:5000`.
--- UI primitives (small shadcn-like components) live under `frontend/src/components/ui/` (Button, Card, Input, Modal). App markup was refactored to use these for a consistent look.
--- Tailwind is used for responsive UI.
 
 ## Scripts
 - Backend
- - Backend
+```
   - `npm run dev` (dev with nodemon)
   - `npm start` (production)
+  ```
  - Frontend
+ ```
   - `npm run dev` (Vite dev server)
   - `npm run build` (build for production)
   - `npm run preview` (preview built site)
+  ```
 
 ## Troubleshooting
 - Ensure MongoDB is running locally or use a cloud MongoDB URI.
