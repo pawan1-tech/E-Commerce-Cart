@@ -1,20 +1,21 @@
 # E-Commerce Cart (Vibe Commerce Screening)
 
+![Vibe Commerce banner](./screenshots/banner.svg)
+
 A full-stack MERN shopping cart demonstrating essential e-commerce flows: product grid, cart management, totals, and a mock checkout flow with receipt.
 
 ## Tech Stack
-- Frontend: React (Vite) + Tailwind CSS (JavaScript only)
+- Frontend: React (Vite) + Tailwind CSS 
 - Backend: Node.js + Express.js
 - Database: MongoDB (Mongoose)
 
 ## Features
-- Products grid (5–10 items) with name, price, and Add to Cart
+- Products grid with name, price, and Add to Cart
 - Cart view: quantities editable, remove items, compute total
 - Cart persistence in MongoDB for a mock user session
 - Checkout: name/email form; shows receipt (total + timestamp)
 - Error handling with user-friendly messages
 - Responsive UI with Tailwind
-- Optional Fake Store API integration (falls back to hardcoded products)
 
 ## Project Structure
 ```
@@ -63,10 +64,10 @@ chmod +x setup.sh start.sh
 ./start.sh
 ```
 
-- Backend: http://localhost:5001
+- Backend: http://localhost:5000
 - Frontend: http://localhost:3000
 
-The frontend dev server proxies `/api/*` to the backend.
+The frontend dev server proxies `/api/*` to the backend (see `frontend/vite.config.js`).
 
 ## Environment
 Create `backend/.env` (or edit the one created from example):
@@ -76,6 +77,15 @@ MONGODB_URI=mongodb://localhost:27017/vibecommerce
 MONGODB_DB=vibecommerce
 PORT=5000
 ```
+
+Frontend environment
+
+Create `frontend/.env` (Vite will expose variables prefixed with `VITE_` to the client):
+
+```
+VITE_API_BASE=http://localhost:5000
+```
+The app reads `import.meta.env.VITE_API_BASE` in `frontend/src/App.jsx` and falls back to `http://localhost:5000`.
 
 ## API Endpoints
 - GET `/api/products` — List products
@@ -101,16 +111,21 @@ If you don't have a screenshot yet, run the app locally and capture one:
 ```
 
 ## Implementation Notes
-- Mock user is fixed (single session) on backend.
-- Products are seeded at server start. Attempts fetch from `fakestoreapi.com` (with fallback to a hardcoded list).
-- Tailwind used for responsive UI.
+-- Mock user is fixed (single session) on backend (`mock-user-1` in `backend/src/routes/cart.js` and `checkout.js`). Cart persistence is keyed by `userId`.
+-- Products are seeded at server start (`backend/src/seed/seedProducts.js`). The seed attempts to fetch from `fakestoreapi.com` with a hardcoded fallback — tests/features may rely on seeded data.
+-- Frontend reads API base from `VITE_API_BASE` (`frontend/.env`) and falls back to `http://localhost:5000`.
+-- UI primitives (small shadcn-like components) live under `frontend/src/components/ui/` (Button, Card, Input, Modal). App markup was refactored to use these for a consistent look.
+-- Tailwind is used for responsive UI.
 
 ## Scripts
 - Backend
+ - Backend
   - `npm run dev` (dev with nodemon)
   - `npm start` (production)
-- Frontend
-  - `npm start` (Vite on port 3000)
+ - Frontend
+  - `npm run dev` (Vite dev server)
+  - `npm run build` (build for production)
+  - `npm run preview` (preview built site)
 
 ## Troubleshooting
 - Ensure MongoDB is running locally or use a cloud MongoDB URI.
