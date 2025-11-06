@@ -1,0 +1,105 @@
+# Mock E-Commerce Cart (Vibe Commerce Screening)
+
+A full-stack MERN shopping cart demonstrating essential e-commerce flows: product grid, cart management, totals, and a mock checkout flow with receipt.
+
+## Tech Stack
+- Frontend: React (Vite) + Tailwind CSS (JavaScript only)
+- Backend: Node.js + Express.js
+- Database: MongoDB (Mongoose)
+
+## Features
+- Products grid (5–10 items) with name, price, and Add to Cart
+- Cart view: quantities editable, remove items, compute total
+- Cart persistence in MongoDB for a mock user session
+- Checkout: name/email form; shows receipt (total + timestamp)
+- Error handling with user-friendly messages
+- Responsive UI with Tailwind
+- Optional Fake Store API integration (falls back to hardcoded products)
+
+## Project Structure
+```
+.
+├── backend
+│   ├── package.json
+│   ├── server.js
+│   └── src
+│       ├── config/db.js
+│       ├── models/{Product.js, Cart.js}
+│       ├── routes/{products.js, cart.js, checkout.js}
+│       └── seed/seedProducts.js
+├── frontend
+│   ├── package.json
+│   ├── index.html
+│   ├── vite.config.js
+│   ├── tailwind.config.js
+│   ├── postcss.config.js
+│   └── src/{main.jsx, App.jsx, index.css}
+├── setup.sh
+├── start.sh
+└── README.md
+```
+
+## Quick Start
+
+1) Clone repository
+
+```bash
+git clone <your_repo_url_here>
+cd "E-Commerce Cart"
+```
+
+2) Setup
+
+```bash
+chmod +x setup.sh start.sh
+./setup.sh
+```
+
+- Backend `backend/env.example` is copied to `backend/.env` (if not present). Update `MONGODB_URI` if needed.
+
+3) Start
+
+```bash
+./start.sh
+```
+
+- Backend: http://localhost:5001
+- Frontend: http://localhost:3000
+
+The frontend dev server proxies `/api/*` to the backend.
+
+## Environment
+Create `backend/.env` (or edit the one created from example):
+
+```
+MONGODB_URI=mongodb://localhost:27017/vibecommerce
+MONGODB_DB=vibecommerce
+PORT=5000
+```
+
+## API Endpoints
+- GET `/api/products` — List products
+- GET `/api/cart` — Get cart items + total
+- POST `/api/cart` — Add/update item `{ productId, qty }`
+- DELETE `/api/cart/:id` — Remove a cart item
+- POST `/api/checkout` — `{ name, email }` → returns receipt `{ total, timestamp }` and clears cart
+
+## Implementation Notes
+- Mock user is fixed (single session) on backend.
+- Products are seeded at server start. Attempts fetch from `fakestoreapi.com` (with fallback to a hardcoded list).
+- Tailwind used for responsive UI.
+
+## Scripts
+- Backend
+  - `npm run dev` (dev with nodemon)
+  - `npm start` (production)
+- Frontend
+  - `npm start` (Vite on port 3000)
+
+## Troubleshooting
+- Ensure MongoDB is running locally or use a cloud MongoDB URI.
+- If frontend can’t reach backend, verify backend runs on port 5000 and Vite proxy is active.
+
+
+
+
