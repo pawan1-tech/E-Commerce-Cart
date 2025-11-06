@@ -1,4 +1,4 @@
-# Mock E-Commerce Cart (Vibe Commerce Screening)
+# E-Commerce Cart (Vibe Commerce Screening)
 
 A full-stack MERN shopping cart demonstrating essential e-commerce flows: product grid, cart management, totals, and a mock checkout flow with receipt.
 
@@ -83,6 +83,22 @@ PORT=5000
 - POST `/api/cart` — Add/update item `{ productId, qty }`
 - DELETE `/api/cart/:id` — Remove a cart item
 - POST `/api/checkout` — `{ name, email }` → returns receipt `{ total, timestamp }` and clears cart
+
+## Screenshot
+
+Home page screenshot (place a PNG at `screenshots/home.png` to display below):
+
+![Home page screenshot](./screenshots/home.png)
+
+If you don't have a screenshot yet, run the app locally and capture one:
+
+```bash
+# start services from project root
+./start.sh
+
+# open http://localhost:3000 in a browser and capture a screenshot of the home page
+# save it to `screenshots/home.png` (use PNG for best results)
+```
 
 ## Implementation Notes
 - Mock user is fixed (single session) on backend.
